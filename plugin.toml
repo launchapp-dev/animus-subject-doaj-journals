@@ -1,0 +1,44 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-doaj-journals"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Directory of Open Access Journals journal subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-doaj-journals"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "doaj.journal/list",
+  "doaj.journal/get",
+  "doaj.journal/schema",
+  "health/check",
+]
+subject_kinds = ["doaj.journal"]
+
+[[env]]
+key = "DOAJ_JOURNALS_QUERY"
+description = "Optional DOAJ journal search query. Defaults to machine learning."
+required = false
+
+[[env]]
+key = "DOAJ_JOURNALS_API_URL"
+description = "Optional DOAJ API base URL. Defaults to https://doaj.org/api."
+required = false
+
+[[env]]
+key = "DOAJ_JOURNALS_LOCAL_QUERY"
+description = "Optional local text query applied to journals after fetch."
+required = false
+
+[[env]]
+key = "DOAJ_JOURNALS_LIMIT"
+description = "Optional maximum journal count from 1 to 50. Defaults to 10."
+required = false
